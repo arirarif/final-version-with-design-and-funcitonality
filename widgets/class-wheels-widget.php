@@ -158,11 +158,11 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
         $height_field = $settings['height_field'] ?: 'height-search-filter-profile-e9bae7e';
         $width_field = $settings['width_field'] ?: 'search-filter-width-e9bae7e';
 
-        // Get values from products
-        $season_values = $this->get_field_values($season_field);
-        $size_values = $this->get_field_values($size_field);
-        $height_values = $this->get_field_values($height_field);
-        $width_values = $this->get_field_values($width_field);
+        // Get values from products (ensure arrays are returned)
+        $season_values = $this->get_field_values($season_field) ?? [];
+        $size_values = $this->get_field_values($size_field) ?? [];
+        $height_values = $this->get_field_values($height_field) ?? [];
+        $width_values = $this->get_field_values($width_field) ?? [];
 
         // Labels
         $season_label = $settings['season_label'] ?: 'Season';
@@ -190,9 +190,11 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
                                 <div class="search-filter-item__input-field">
                                     <select name="meta_<?php echo esc_attr($width_field); ?>" id="search-filter-width" class="select searchFormField">
                                         <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
-                                        <?php foreach ($width_values as $value): ?>
-                                            <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
-                                        <?php endforeach; ?>
+                                        <?php if (!empty($width_values)): ?>
+                                            <?php foreach ($width_values as $value): ?>
+                                                <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
                                     </select>
                                 </div>
                             </div>
@@ -203,9 +205,11 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
                                 <div class="search-filter-item__input-field">
                                     <select name="meta_<?php echo esc_attr($height_field); ?>" id="search-filter-profile" class="select searchFormField">
                                         <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
-                                        <?php foreach ($height_values as $value): ?>
-                                            <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
-                                        <?php endforeach; ?>
+                                        <?php if (!empty($height_values)): ?>
+                                            <?php foreach ($height_values as $value): ?>
+                                                <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
                                     </select>
                                 </div>
                             </div>
@@ -216,9 +220,11 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
                                 <div class="search-filter-item__input-field">
                                     <select name="meta_<?php echo esc_attr($size_field); ?>" id="search-filter-size" class="select searchFormField">
                                         <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
-                                        <?php foreach ($size_values as $value): ?>
-                                            <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
-                                        <?php endforeach; ?>
+                                        <?php if (!empty($size_values)): ?>
+                                            <?php foreach ($size_values as $value): ?>
+                                                <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                            <?php endforeach; ?>
+                                        <?php endif; ?>
                                     </select>
                                 </div>
                             </div>
@@ -229,7 +235,7 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
                     <!-- Season Selector -->
                     <div class="search-filter-season">
                         <?php if (!empty($season_values)): ?>
-                            <?php foreach ($season_values as $index => $value): ?>
+                            <?php foreach ($season_values as $value): ?>
                                 <?php
                                 $season_id = 'season-input-' . sanitize_title($value);
                                 $icon_class = '';
@@ -334,32 +340,40 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
             $field_name
         ));
 
-        if (!empty($results)) {
+        if (!empty($results) && is_array($results)) {
             foreach ($results as $value) {
-                if (empty($value) || $value === '0') {
+                // Skip empty values, zeros, and false values
+                if (empty($value) && $value !== '0' && $value !== 0) {
                     continue;
                 }
 
-                // Handle serialized arrays
+                // Handle serialized arrays (for backward compatibility with checkbox fields)
                 if (is_serialized($value)) {
                     $unserialized = maybe_unserialize($value);
                     if (is_array($unserialized)) {
                         foreach ($unserialized as $v) {
-                            if (!empty($v) && !in_array($v, $values)) {
+                            $v = trim($v);
+                            if (!empty($v) && !in_array($v, $values, true)) {
                                 $values[] = $v;
                             }
                         }
+                    } elseif (!empty($unserialized) && !in_array($unserialized, $values, true)) {
+                        $values[] = $unserialized;
                     }
                 } else {
-                    if (!in_array($value, $values)) {
+                    $value = trim($value);
+                    if (!in_array($value, $values, true)) {
                         $values[] = $value;
                     }
                 }
             }
         }
 
-        // Sort naturally
-        sort($values, SORT_NATURAL);
+        // Sort naturally and re-index array
+        if (!empty($values)) {
+            sort($values, SORT_NATURAL);
+            $values = array_values(array_unique($values));
+        }
 
         return $values;
     }
