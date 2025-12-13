@@ -177,69 +177,108 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
         ?>
 
         <div class="wheels-wrapper" <?php echo $bg_image ? 'style="background-image: url(\'' . esc_url($bg_image) . '\')"' : ''; ?>>
-            <div class="wheels-block">
-                <form class="wheels-form" id="wheels-filter-form" action="<?php echo esc_url($shop_url); ?>" method="GET">
+            <div class="search-filter-container">
+                <form id="wheels-filter-form" action="<?php echo esc_url($shop_url); ?>" method="GET">
 
-                    <!-- Season Checkboxes -->
-                    <div class="wheels-param wheels-param--checkbox">
-                        <div class="wheels-param__label"><?php echo esc_html($season_label); ?></div>
-                        <div class="wheels-param__checkboxes">
-                            <?php if (!empty($season_values)): ?>
-                                <?php foreach ($season_values as $value): ?>
-                                    <label class="wheels-checkbox">
-                                        <input type="checkbox"
-                                               name="meta_<?php echo esc_attr($season_field); ?>[]"
-                                               value="<?php echo esc_attr($value); ?>"
-                                               class="wheels-checkbox__input">
-                                        <span class="wheels-checkbox__label"><?php echo esc_html($value); ?></span>
-                                    </label>
-                                <?php endforeach; ?>
-                            <?php else: ?>
-                                <span class="wheels-no-values"><?php esc_html_e('No options available', 'wheels-elementor-widgets'); ?></span>
-                            <?php endif; ?>
+                    <!-- Search Filter Fields Container -->
+                    <div class="search-filter-fields-container">
+                        <div class="search-filter-fields">
+
+                            <!-- Width -->
+                            <div class="search-filter-item">
+                                <div class="search-filter-item__title"><?php echo esc_html($width_label); ?></div>
+                                <div class="search-filter-item__input-field">
+                                    <select name="meta_<?php echo esc_attr($width_field); ?>" id="search-filter-width" class="select searchFormField">
+                                        <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
+                                        <?php foreach ($width_values as $value): ?>
+                                            <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Height -->
+                            <div class="search-filter-item">
+                                <div class="search-filter-item__title"><?php echo esc_html($height_label); ?></div>
+                                <div class="search-filter-item__input-field">
+                                    <select name="meta_<?php echo esc_attr($height_field); ?>" id="search-filter-profile" class="select searchFormField">
+                                        <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
+                                        <?php foreach ($height_values as $value): ?>
+                                            <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Size -->
+                            <div class="search-filter-item">
+                                <div class="search-filter-item__title"><?php echo esc_html($size_label); ?></div>
+                                <div class="search-filter-item__input-field">
+                                    <select name="meta_<?php echo esc_attr($size_field); ?>" id="search-filter-size" class="select searchFormField">
+                                        <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
+                                        <?php foreach ($size_values as $value): ?>
+                                            <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
 
-                    <!-- Size -->
-                    <div class="wheels-param">
-                        <label for="wheels-size" class="wheels-param__label"><?php echo esc_html($size_label); ?></label>
-                        <select id="wheels-size" name="meta_<?php echo esc_attr($size_field); ?>" class="wheels-param__input">
-                            <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
-                            <?php foreach ($size_values as $value): ?>
-                                <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
+                    <!-- Season Selector -->
+                    <div class="search-filter-season">
+                        <?php if (!empty($season_values)): ?>
+                            <?php foreach ($season_values as $index => $value): ?>
+                                <?php
+                                $season_id = 'season-input-' . sanitize_title($value);
+                                $icon_class = '';
+                                $value_lower = strtolower($value);
 
-                    <!-- Height -->
-                    <div class="wheels-param">
-                        <label for="wheels-height" class="wheels-param__label"><?php echo esc_html($height_label); ?></label>
-                        <select id="wheels-height" name="meta_<?php echo esc_attr($height_field); ?>" class="wheels-param__input">
-                            <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
-                            <?php foreach ($height_values as $value): ?>
-                                <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
+                                if (strpos($value_lower, 'summer') !== false || strpos($value_lower, 'sommer') !== false) {
+                                    $icon_class = 'search-filter-season__so';
+                                } elseif (strpos($value_lower, 'winter') !== false) {
+                                    $icon_class = 'search-filter-season__wi';
+                                } elseif (strpos($value_lower, 'all') !== false || strpos($value_lower, 'ganz') !== false) {
+                                    $icon_class = 'search-filter-season__gan';
+                                } else {
+                                    $icon_class = 'search-filter-season__so';
+                                }
+                                ?>
+                                <div class="search-filter-season-item">
+                                    <input id="<?php echo esc_attr($season_id); ?>"
+                                           name="meta_<?php echo esc_attr($season_field); ?>"
+                                           value="<?php echo esc_attr($value); ?>"
+                                           type="radio"
+                                           class="season-marker">
+                                    <label class="<?php echo esc_attr($icon_class); ?>" for="<?php echo esc_attr($season_id); ?>"></label>
+                                </div>
                             <?php endforeach; ?>
-                        </select>
-                    </div>
-
-                    <!-- Width -->
-                    <div class="wheels-param">
-                        <label for="wheels-width" class="wheels-param__label"><?php echo esc_html($width_label); ?></label>
-                        <select id="wheels-width" name="meta_<?php echo esc_attr($width_field); ?>" class="wheels-param__input">
-                            <option value=""><?php esc_html_e('Select', 'wheels-elementor-widgets'); ?></option>
-                            <?php foreach ($width_values as $value): ?>
-                                <option value="<?php echo esc_attr($value); ?>"><?php echo esc_html($value); ?></option>
-                            <?php endforeach; ?>
-                        </select>
+                        <?php else: ?>
+                            <div class="search-filter-season-item">
+                                <input id="season-input-summer" name="meta_<?php echo esc_attr($season_field); ?>" value="summer" type="radio" class="season-marker">
+                                <label class="search-filter-season__so" for="season-input-summer"></label>
+                            </div>
+                            <div class="search-filter-season-item">
+                                <input id="season-input-winter" name="meta_<?php echo esc_attr($season_field); ?>" value="winter" type="radio" class="season-marker" checked="checked">
+                                <label class="search-filter-season__wi" for="season-input-winter"></label>
+                            </div>
+                            <div class="search-filter-season-item">
+                                <input id="season-input-allseason" name="meta_<?php echo esc_attr($season_field); ?>" value="allseason" type="radio" class="season-marker">
+                                <label class="search-filter-season__gan" for="season-input-allseason"></label>
+                            </div>
+                        <?php endif; ?>
                     </div>
 
                     <input type="hidden" name="post_type" value="product">
 
-                    <footer class="wheels-footer">
-                        <button type="submit" class="wheels-button">
-                            <?php echo esc_html($button_text); ?>
+                    <!-- Submit Button -->
+                    <div class="search-filter-footer">
+                        <button type="submit" class="search-filter-footer__result-button btn-wrapper">
+                            <span class="btn-text"><?php echo esc_html($button_text); ?></span>
                         </button>
-                    </footer>
+                    </div>
+
                 </form>
             </div>
         </div>
@@ -256,11 +295,11 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
                     }
                 });
 
-                // Handle checkboxes - remove unchecked ones
-                var checkboxes = this.querySelectorAll('input[type="checkbox"]');
-                checkboxes.forEach(function(checkbox) {
-                    if (!checkbox.checked) {
-                        checkbox.removeAttribute('name');
+                // Handle radio buttons - remove unchecked ones
+                var radios = this.querySelectorAll('input[type="radio"]');
+                radios.forEach(function(radio) {
+                    if (!radio.checked) {
+                        radio.removeAttribute('name');
                     }
                 });
             });
