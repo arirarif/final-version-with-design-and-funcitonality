@@ -121,11 +121,12 @@ final class Wheels_Elementor_Plugin {
                     'compare' => 'IN'
                 ];
             } else {
-                // Single value comparison
+                // Single value comparison - use LIKE to handle serialized checkbox data
+                // This allows matching "Summer" against serialized arrays like 'a:1:{i:0;s:6:"Summer";}'
                 $meta_query[] = [
                     'key' => $key,
                     'value' => $value,
-                    'compare' => '='
+                    'compare' => 'LIKE'
                 ];
             }
         }
