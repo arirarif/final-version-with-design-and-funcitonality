@@ -85,9 +85,14 @@ final class Wheels_Elementor_Plugin {
             return;
         }
 
-        // Check if we're on shop page or product archive
-        if (!is_shop() && !is_product_category() && !is_product_tag()) {
-            // Also check post_type parameter
+        // Check if WooCommerce is active and functions are available
+        $is_woo_page = false;
+        if (function_exists('is_shop') && function_exists('is_product_category') && function_exists('is_product_tag')) {
+            $is_woo_page = is_shop() || is_product_category() || is_product_tag();
+        }
+
+        // If not a WooCommerce page, check post_type parameter
+        if (!$is_woo_page) {
             if (!isset($_GET['post_type']) || $_GET['post_type'] !== 'product') {
                 return;
             }
