@@ -26,7 +26,7 @@ body::before {
     width: 100%;
     height: 100%;
     background:
-        radial-gradient(circle at 20% 50%, rgba(255, 140, 0, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 20% 50%, rgba(19, 48, 102, 0.1) 0%, transparent 50%),
         radial-gradient(circle at 80% 80%, rgba(126, 34, 206, 0.1) 0%, transparent 50%),
         radial-gradient(circle at 40% 20%, rgba(30, 60, 114, 0.1) 0%, transparent 50%);
     animation: pulse 10s ease-in-out infinite;
@@ -43,13 +43,13 @@ body::before {
     border-radius: 20px;
     box-shadow:
         0 20px 60px rgba(0, 0, 0, 0.5),
-        0 0 0 1px rgba(255, 140, 0, 0.1);
+        0 0 0 1px rgba(19, 48, 102, 0.1);
     max-width: 600px;
     width: 100%;
     overflow: hidden;
     position: relative;
     z-index: 1;
-    border: 2px solid rgba(255, 140, 0, 0.2);
+    border: 2px solid rgba(19, 48, 102, 0.2);
 }
 
 /* Header Section */
@@ -57,7 +57,7 @@ body::before {
     background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
     padding: 0;
     position: relative;
-    border-bottom: 3px solid #ff8c00;
+    border-bottom: 3px solid #133066;
 }
 
 /* Vehicle Selector - Single Tab */
@@ -83,12 +83,12 @@ body::before {
     padding: 20px;
     cursor: pointer;
     gap: 12px;
-    background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+    background: linear-gradient(135deg, #133066 0%, #0f2651 100%);
     transition: all 0.3s ease;
 }
 
 .vehicle-option label:hover {
-    background: linear-gradient(135deg, #ff9d1f 0%, #ff8200 100%);
+    background: linear-gradient(135deg, #163d7a 0%, #112a59 100%);
     transform: translateY(-2px);
 }
 
@@ -138,7 +138,7 @@ body::before {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+    background: linear-gradient(135deg, #133066 0%, #0f2651 100%);
     border: none;
     color: #fff;
     cursor: pointer;
@@ -146,7 +146,7 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    box-shadow: 0 4px 15px rgba(19, 48, 102, 0.3);
 }
 
 .help-icon svg {
@@ -156,7 +156,7 @@ body::before {
 
 .help-icon:hover {
     transform: scale(1.1) rotate(15deg);
-    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.5);
+    box-shadow: 0 6px 20px rgba(19, 48, 102, 0.5);
 }
 
 /* Toggle Switch */
@@ -186,11 +186,11 @@ body::before {
     position: absolute;
     width: calc(50% - 6px);
     height: calc(100% - 12px);
-    background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+    background: linear-gradient(135deg, #133066 0%, #0f2651 100%);
     border-radius: 25px;
     transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
     left: 6px;
-    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.5);
+    box-shadow: 0 4px 15px rgba(19, 48, 102, 0.5);
 }
 
 .toggle-input:checked + .toggle-label .toggle-slider {
@@ -249,7 +249,7 @@ body::before {
     transform: translate(-50%, -50%);
     width: 300px;
     height: 300px;
-    background: radial-gradient(circle, rgba(255, 140, 0, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(19, 48, 102, 0.1) 0%, transparent 70%);
     animation: rotate 20s linear infinite;
 }
 
@@ -282,7 +282,7 @@ body::before {
     top: -81px;
     left: -54px;
     text-align: center;
-    color: #ff9000;
+    color: #133066;
     font-weight: 800;
     font-size: 18px;
     width: 400px;
@@ -341,7 +341,7 @@ body::before {
 .search-filter-fields-container .search-filter-fields .search-filter-item__title {
     font-weight: 400;
     color: #fff;
-    background-color: #ff9000;
+    background-color: #133066;
 }
 
 .search-filter-fields-container .search-filter-fields .search-filter-item__input-field {
@@ -445,7 +445,7 @@ body::before {
 }
 
 .season-option input[type="radio"]:checked + .season-label::after {
-    background-color: #ff9000;
+    background-color: #133066;
 }
 
 .season-option input[type="radio"]:checked + .season-label .season-icon {
@@ -476,7 +476,7 @@ body::before {
 
 .submit-btn,
 .search-filter-footer__result-button {
-    background: linear-gradient(135deg, #ff8c00 0%, #ff6b00 100%);
+    background: linear-gradient(135deg, #133066 0%, #0f2651 100%);
     color: #fff;
     border: none;
     height: 100%;
@@ -494,7 +494,7 @@ body::before {
     text-transform: uppercase;
     border-radius: 0;
     box-shadow:
-        0 8px 25px rgba(255, 140, 0, 0.4),
+        0 8px 25px rgba(19, 48, 102, 0.4),
         inset 0 -2px 10px rgba(0, 0, 0, 0.2);
     position: relative;
     overflow: hidden;
@@ -523,10 +523,10 @@ body::before {
 
 .submit-btn:hover,
 .search-filter-footer__result-button:hover {
-    background: linear-gradient(135deg, #ff9d1f 0%, #ff8200 100%);
+    background: linear-gradient(135deg, #163d7a 0%, #112a59 100%);
     transform: translateY(-5px) scale(1.05);
     box-shadow:
-        0 15px 40px rgba(255, 140, 0, 0.6),
+        0 15px 40px rgba(19, 48, 102, 0.6),
         inset 0 -2px 10px rgba(0, 0, 0, 0.2);
 }
 
@@ -534,7 +534,7 @@ body::before {
 .search-filter-footer__result-button:active {
     transform: translateY(-2px) scale(1.02);
     box-shadow:
-        0 5px 20px rgba(255, 140, 0, 0.4),
+        0 5px 20px rgba(19, 48, 102, 0.4),
         inset 0 -2px 10px rgba(0, 0, 0, 0.2);
 }
 
@@ -678,7 +678,7 @@ body::before {
 }
 
 .search-filter-season-item input:checked + label:after {
-    background: #ff9000;
+    background: #133066;
 }
 
 .search-filter-season__so, .search-filter-season__wi, .search-filter-season__gan {
