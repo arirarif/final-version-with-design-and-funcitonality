@@ -1,6 +1,6 @@
 /**
  * Wheels Elementor Widget - Frontend JS
- * Simple form handling for tire filter
+ * Simple form handling for tire filter with radio button validation
  */
 (function() {
     'use strict';
@@ -22,11 +22,25 @@
                 }
             });
 
-            // Handle checkboxes - remove unchecked ones
-            var checkboxes = this.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(function(checkbox) {
-                if (!checkbox.checked) {
-                    checkbox.removeAttribute('name');
+            // Handle radio buttons - remove if none is selected
+            var radioGroups = {};
+            var radios = this.querySelectorAll('input[type="radio"]');
+            radios.forEach(function(radio) {
+                if (!radioGroups[radio.name]) {
+                    radioGroups[radio.name] = [];
+                }
+                radioGroups[radio.name].push(radio);
+            });
+
+            // Check each radio group and remove name if none selected
+            Object.keys(radioGroups).forEach(function(groupName) {
+                var hasChecked = radioGroups[groupName].some(function(radio) {
+                    return radio.checked;
+                });
+                if (!hasChecked) {
+                    radioGroups[groupName].forEach(function(radio) {
+                        radio.removeAttribute('name');
+                    });
                 }
             });
         });

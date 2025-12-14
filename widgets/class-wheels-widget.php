@@ -180,18 +180,19 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
             <div class="wheels-block">
                 <form class="wheels-form" id="wheels-filter-form" action="<?php echo esc_url($shop_url); ?>" method="GET">
 
-                    <!-- Season Checkboxes -->
-                    <div class="wheels-param wheels-param--checkbox">
+                    <!-- Season Radio Buttons (Single Selection Only) -->
+                    <div class="wheels-param wheels-param--radio">
                         <div class="wheels-param__label"><?php echo esc_html($season_label); ?></div>
-                        <div class="wheels-param__checkboxes">
+                        <div class="wheels-param__radios">
                             <?php if (!empty($season_values)): ?>
-                                <?php foreach ($season_values as $value): ?>
-                                    <label class="wheels-checkbox">
-                                        <input type="checkbox"
-                                               name="meta_<?php echo esc_attr($season_field); ?>[]"
+                                <?php foreach ($season_values as $index => $value): ?>
+                                    <label class="wheels-radio">
+                                        <input type="radio"
+                                               name="meta_<?php echo esc_attr($season_field); ?>"
                                                value="<?php echo esc_attr($value); ?>"
-                                               class="wheels-checkbox__input">
-                                        <span class="wheels-checkbox__label"><?php echo esc_html($value); ?></span>
+                                               id="season-<?php echo esc_attr($index); ?>"
+                                               class="wheels-radio__input season-radio">
+                                        <span class="wheels-radio__label"><?php echo esc_html($value); ?></span>
                                     </label>
                                 <?php endforeach; ?>
                             <?php else: ?>
@@ -256,11 +257,25 @@ class Wheels_Elementor_Widget extends \Elementor\Widget_Base {
                     }
                 });
 
-                // Handle checkboxes - remove unchecked ones
-                var checkboxes = this.querySelectorAll('input[type="checkbox"]');
-                checkboxes.forEach(function(checkbox) {
-                    if (!checkbox.checked) {
-                        checkbox.removeAttribute('name');
+                // Handle radio buttons - remove if none is selected
+                var radioGroups = {};
+                var radios = this.querySelectorAll('input[type="radio"]');
+                radios.forEach(function(radio) {
+                    if (!radioGroups[radio.name]) {
+                        radioGroups[radio.name] = [];
+                    }
+                    radioGroups[radio.name].push(radio);
+                });
+
+                // Check each radio group and remove name if none selected
+                Object.keys(radioGroups).forEach(function(groupName) {
+                    var hasChecked = radioGroups[groupName].some(function(radio) {
+                        return radio.checked;
+                    });
+                    if (!hasChecked) {
+                        radioGroups[groupName].forEach(function(radio) {
+                            radio.removeAttribute('name');
+                        });
                     }
                 });
             });

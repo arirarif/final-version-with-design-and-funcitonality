@@ -122,7 +122,8 @@
     border: 1px solid #fb0;
 }
 
-.wheels-param--checkbox {
+.wheels-param--checkbox,
+.wheels-param--radio {
     flex-direction: column;
     align-items: flex-start;
 }
@@ -142,7 +143,8 @@
     margin: 0;
 }
 
-.wheels-param--checkbox .wheels-param__label {
+.wheels-param--checkbox .wheels-param__label,
+.wheels-param--radio .wheels-param__label {
     width: 100%;
 }
 
@@ -158,7 +160,8 @@
     min-width: 0;
 }
 
-.wheels-param__checkboxes {
+.wheels-param__checkboxes,
+.wheels-param__radios {
     width: 100%;
     padding: 1rem;
     background-color: #FFFFFF;
@@ -167,7 +170,8 @@
     gap: 0.75rem;
 }
 
-.wheels-checkbox {
+.wheels-checkbox,
+.wheels-radio {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -179,24 +183,38 @@
     transition: all 0.2s ease;
 }
 
-.wheels-checkbox:hover {
+.wheels-checkbox:hover,
+.wheels-radio:hover {
     background-color: #e8e8e8;
     border-color: #fb0;
 }
 
-.wheels-checkbox__input {
+.wheels-checkbox__input,
+.wheels-radio__input {
     cursor: pointer;
     width: 18px;
     height: 18px;
     accent-color: #fb0;
 }
 
-.wheels-checkbox__label {
+.wheels-checkbox__input:checked,
+.wheels-radio__input:checked {
+    accent-color: #fb0;
+}
+
+.wheels-checkbox__label,
+.wheels-radio__label {
     color: #000000;
     font-size: 0.9rem;
     font-weight: 500;
     margin: 0;
     user-select: none;
+}
+
+/* Highlight selected radio button */
+.wheels-radio:has(.wheels-radio__input:checked) {
+    background-color: #fff3cd;
+    border-color: #fb0;
 }
 
 .wheels-no-values {
